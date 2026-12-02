@@ -97,7 +97,7 @@ Template and Rickey's real prompts: `knowledge/prompts/image-prompts-template.md
 ## E1. What was needed and where it came from
 | Asset | Source | Notes |
 |---|---|---|
-| Hero/offer mockup | Client (`offer 1 image v3 no background.png`, 1672×941, alpha) | Transparent version needed for the gradient. The older `hero-headstart-mockup.png` is kept inside the offer card |
+| Hero/offer mockup | Client (`offer 1 image v3 no background.png`, 1672×941, alpha; replaced Dec 2 by `offer 1 image 2 transparent background.png`, 1670×941, alpha) | Transparent version needed for the gradient. Since Dec 2 one file, `hero-headstart-v4-nobg`, is used in the hero, the offer card, the final close and both checkout cards |
 | WhatsApp channel ×2, 7-day course, templates, Starter Product List | ChatGPT batch (5 × 1586×992 PNG) | Templates later dropped. Nike swoosh on the sneakers |
 | 30-Day Challenge mockup | ChatGPT re-run (`Pack de desafío Game Tape 30 días.png`) | Missing from the first batch. An HTML visual stood in meanwhile |
 | TikTok screenshots ×10 (946×2048) | Client | Section 2 outcome 1 (3 of them) and the section 10 slider (all) |

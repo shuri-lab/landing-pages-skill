@@ -36,7 +36,7 @@
 - Section 3: the brand logos under Rickey's photo are a slider (same as the strip under the hero), with clear space before "I didn't come from money."
 - Desktop hero: image bigger (about 700px wide at 1280) and the brand logo strip must show on the first screen at 1280x800 and 1440x900.
 - Offer stack v2: dark header band, product mockup, item rows with thumbnails and red values, price box with "You save", add-on, button, trust row (one-time payment, instant access, 90-day refund).
-- Hero (and the final close) use images/hero-headstart-mockup-nobg.png ("offer 1 image v3 no background"), so the mockup sits on the gradient.
+- Hero (and the final close) use images/hero-headstart-v4-nobg.png ("offer 1 image 2 transparent background", replaced v3 on Dec 2), and so does the offer stack, so the mockup sits on the gradient.
 - Hero subheadline: "...behind Rickey's $4M+ in TikTok Shop sales: how to find winning products, make viral videos, and make sales, plus a 30-day plan..." (no "a 7-day course").
 - Sliders must never run out: the logo and screenshot tracks double themselves until each loop is wider than the screen; the video carousel is capped at 1040px so it always fills.
 - Section 2 outcome boxes: titles are real headings (Poppins, 29px on desktop, 19px on phones), text 21px on desktop.
