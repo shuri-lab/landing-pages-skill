@@ -171,6 +171,9 @@ def validate(c, sales_text, R):
     for k, st in enumerate(ty.get('steps') or []):
         for b2 in st.get('buttons') or []:
             if b2.get('link') not in links: R.e(f'thankyou.steps[{k}]: button link "{b2.get("link")}" is not a key in "links"')
+            if b2.get('link') == 'course': R.w(f'thankyou.steps[{k}] has a course button: a new buyer can only sign in from the email\'s link, so the page button leads to a login they can\'t pass. Say "Check your email" instead, unless the client confirms the portal login works without it', 'thankyou.course_button')
+    if len(ty.get('steps') or []) > 2: R.w('the thank-you page has more than 2 steps: keep only what the buyer can do from this page (guides and bonuses live inside the course)', 'thankyou.steps')
+    if sum(1 for st in ty.get('steps') or [] if st.get('help')) > 1: R.e('thankyou: only one step can carry "help": true')
     for p, v in walk(ty):
         if not isinstance(v, str): continue
         if FILE_LINK.search(v): R.e(f'{p}: the thank-you page is public; never link a file from it ({v[:60]})')
@@ -495,6 +498,10 @@ document.title={js(u.get("title") or "One-time offer | " + plain(u["name"]))};
 
 def thankyou(c):
     ty, b = c['thankyou'], c['brand']; root = rootid(c, 'ty'); t = tokens(c, root); steps = ''
+    hp = ty.get('help') if isinstance(ty.get('help'), dict) else {'text': ty.get('help')}
+    help_at = next((k for k, s in enumerate(ty['steps']) if s.get('help')), 0)
+    htitle = rich(hp.get('title') or "Didn't get the email? Having issues?"); htext = rich(hp.get('text') or 'Check spam or Promotions first.')
+    helpbox = f'<div class="help" id="gty-help"><b>{htitle}</b><span>{htext}</span></div>'
     for k, s in enumerate(ty['steps']):
         btns = ''.join(f'<a class="btn{" dark" if x.get("dark") else ""}" data-link="{attr(x["link"])}" data-missing="{attr(x.get("missing") or "This link is coming to your email.")}" href="#"{" target=_blank rel=noopener" if x.get("new_tab") else ""}>{rich(x["label"])}</a>' for x in s.get('buttons') or [])
         body = f'<p>{rich(s["text"])}</p>' if s.get('text') else ''
@@ -502,11 +509,11 @@ def thankyou(c):
         qr = f'<div class="waqr"><img src="{attr(img(c, s["qr"]))}" width="150" height="150" alt="{attr(s.get("qr_alt") or "QR code")}"><span>{rich(s.get("qr_note") or "On a computer? Scan this with your phone camera.")}</span></div>' if s.get('qr') else ''
         btnrow = '<div class="btns">%s</div>' % btns if btns else ''
         note = '<div class="note">%s</div>' % rich(s['note']) if s.get('note') else ''
-        steps += f'''    <div class="step"><div class="n">{k + 1}</div><div>
+        steps += f'''    <div class="step" data-step="{k + 1}"><div class="n">{k + 1}</div><div>
       <h2>{rich(s["title"])}</h2>
       {body}
       {btnrow}
-      {note}{qr}
+      {note}{qr}{helpbox if k == help_at else ''}
     </div></div>
 '''
     logo = f'<img class="lg" src="{attr(img(c, b.get("logo_on_dark")))}" alt="{attr(b.get("name") or c["client"])}">' if b.get('logo_on_dark') else ''
@@ -530,8 +537,7 @@ def thankyou(c):
     <p class="sub">{rich(ty["sub"])}</p>
   </div>
   <div class="wrap">
-{steps}{quote}    <p class="small" id="gty-help">{rich(ty.get("help") or "Didn't get the email? Check spam or Promotions.")}</p>
-    {legal(c)}
+{steps}{quote}    {legal(c)}
   </div>
 </div>
 <script>
@@ -544,7 +550,7 @@ def thankyou(c):
     a.className+=' off'; a.removeAttribute('href');
     if(a.getAttribute('data-missing')){{var d=document.createElement('div');d.className='note';d.textContent=a.getAttribute('data-missing');a.parentNode.parentNode.insertBefore(d,a.parentNode.nextSibling);}}
   }});
-  if(GT_LINKS.support){{var h=document.getElementById('gty-help'),s=document.createElement('a');s.href='mailto:'+GT_LINKS.support;s.textContent=GT_LINKS.support;h.appendChild(document.createTextNode(' Or write to '));h.appendChild(s);h.appendChild(document.createTextNode('.'));}}
+  if(GT_LINKS.support){{var h=document.querySelector('#gty-help span'),s=document.createElement('a');s.href='mailto:'+GT_LINKS.support;s.textContent=GT_LINKS.support;h.appendChild(document.createTextNode({js(" " + (hp.get("support_before") or "Still stuck? Write to") + " ")}));h.appendChild(s);h.appendChild(document.createTextNode({js(" " + (hp.get("support_after") or "and we'll help you get in."))}));}}
 }})();
 </script>
 '''

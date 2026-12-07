@@ -138,29 +138,29 @@
     "sub": "Everything is below and in your email. REPLACE-ME",
     "steps": [
       {
-        "title": "REPLACE-ME",
-        "buttons": [
-          {
-            "label": "Open my course →",
-            "link": "course"
-          }
-        ],
-        "note": "First time? Tap \"Open my course\" in the email I just sent you. It signs you in."
+        "title": "Check your email.",
+        "text": "I just sent you an email with your access link. Tap \"REPLACE-ME (the email's button)\" in that email. It signs you in and starts REPLACE-ME.",
+        "help": true
       },
       {
-        "title": "Get your guides.",
-        "text": "REPLACE-ME (where they are, never a link to a file)",
-        "note": "Added REPLACE-ME? It's in the same place, next to your course."
+        "title": "REPLACE-ME (join the community, or delete this step)",
+        "text": "REPLACE-ME",
+        "buttons": [
+          {
+            "label": "REPLACE-ME →",
+            "link": "community",
+            "missing": "The link is coming to your email.",
+            "new_tab": true
+          }
+        ]
       }
     ],
-    "quote": {
-      "text": "REPLACE-ME or delete this block",
-      "by": "REPLACE-ME",
-      "photo": "",
-      "photo_position": "50% 0",
-      "source": "REPLACE-ME"
-    },
-    "help": "Didn't get the email? Check spam or Promotions."
+    "help": {
+      "title": "Didn't get the email? Having issues?",
+      "text": "Check spam or Promotions first.",
+      "support_before": "Still stuck? Write to",
+      "support_after": "and we'll help you get in."
+    }
   },
   "emails": {
     "from_name": "REPLACE-ME",

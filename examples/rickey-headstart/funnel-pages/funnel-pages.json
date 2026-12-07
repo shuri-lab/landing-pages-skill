@@ -156,19 +156,9 @@
     "sub": "Everything is below and in your email. Start with Day 1 today, it takes about 15 minutes.",
     "steps": [
       {
-        "title": "Watch Day 1.",
-        "buttons": [
-          {
-            "label": "Open my course →",
-            "link": "course"
-          }
-        ],
-        "note": "First time? Tap \"Open my course\" in the email I just sent you. It signs you in."
-      },
-      {
-        "title": "Get your guides.",
-        "text": "Your 30-Day First Sale Challenge (PDF) is inside your course, in the first lesson, \"Start here\".",
-        "note": "Added The Starter Product List or My $4M TikTok Shop System? They're in the same place, next to your course."
+        "title": "Check your email.",
+        "text": "I just sent you an email with your access link. Tap \"Open my course\" in that email. It signs you in and starts Day 1.",
+        "help": true
       },
       {
         "title": "Join the Rickey Army.",
@@ -188,14 +178,12 @@
         "qr_note": "On a computer? Scan this with your phone's camera to join."
       }
     ],
-    "quote": {
-      "text": "Most people never make a sale because they wait until they feel ready. You just stopped waiting. See you in Day 1.",
-      "by": "Rickey",
-      "photo": "rickey-bestbuy.jpg",
-      "photo_position": "50% 0",
-      "source": "Moses's thank-you copy, v1 (approved)"
-    },
-    "help": "Didn't get the email? Check spam or Promotions."
+    "help": {
+      "title": "Didn't get the email? Having issues?",
+      "text": "Check spam or Promotions first.",
+      "support_before": "Still stuck? Write to",
+      "support_after": "and we'll help you get in."
+    }
   },
   "emails": {
     "main": {

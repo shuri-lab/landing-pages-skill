@@ -158,22 +158,12 @@
   "thankyou": {
     "title": "You're in | The First Loaf Course",
     "headline": "You're in. Your <span>first loaf</span> begins now.",
-    "sub": "Everything is below and in your email. Open lesson 1 today, so you can bake this weekend.",
+    "sub": "Everything you need is in your email. Open lesson 1 today, so you can bake this weekend.",
     "steps": [
       {
-        "title": "Watch lesson 1.",
-        "buttons": [
-          {
-            "label": "Open my course →",
-            "link": "course"
-          }
-        ],
-        "note": "First time? Tap \"Open my course\" in the email I just sent you. It signs you in."
-      },
-      {
-        "title": "Print your Feeding Schedule.",
-        "text": "It's inside your course. Stick it on the fridge, right next to the starter you're going to keep alive this time.",
-        "note": "Added The Sourdough Fix-It Sheet or The Bakery-Style Bread System? They're in the same place, next to your course."
+        "title": "Check your email.",
+        "text": "I just sent you an email with your access link. Tap \"Open my course\" in that email. It signs you in and opens lesson 1.",
+        "help": true
       },
       {
         "title": "Come say hi in The Crumb Room.",
@@ -188,14 +178,12 @@
         ]
       }
     ],
-    "quote": {
-      "text": "If your first one comes out a bit wonky, it's still bread, and it still makes great toast. See you in lesson 1.",
-      "by": "Nora",
-      "photo": "nora.svg",
-      "photo_position": "50% 0",
-      "source": "test only"
-    },
-    "help": "Didn't get the email? Check spam or Promotions."
+    "help": {
+      "title": "Didn't get the email? Having issues?",
+      "text": "Check spam or Promotions first.",
+      "support_before": "Still stuck? Write to",
+      "support_after": "and I'll help you get in."
+    }
   },
   "emails": {
     "main": {

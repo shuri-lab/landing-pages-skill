@@ -28,8 +28,10 @@ section:has(#gtty-root),[class*="section-"]:has(#gtty-root),.c-row:has(#gtty-roo
 #gty .rk img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 0;border:3px solid #D30805}
 #gty .rk q{display:block;font-size:18px;line-height:1.5;quotes:none}
 #gty .rk .sig{font:700 28px/1 Caveat,cursive;color:#D30805;margin-top:8px}
-#gty .small{text-align:center;font-size:15px;color:#6b6b75;line-height:1.5}
-#gty .small a{color:#D30805}
+#gty .help{margin-top:16px;background:#fbebeb;border:2px solid #D30805;border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.5;color:#101017}
+#gty .help b{display:block;font:800 19px/1.3 Poppins,sans-serif;margin-bottom:4px}
+#gty .help span{display:block}
+#gty .help a{color:#D30805;font-weight:900;text-decoration:underline;white-space:nowrap}
 @media(max-width:767px){#gty .waqr{display:none}#gty .wap{width:72px;height:72px}#gty .top{padding:30px 16px 50px}#gty h1{font-size:28px}#gty .sub{font-size:17px}#gty .step{flex-direction:column;gap:10px;padding:20px 18px}#gty .step h2{margin-top:0}#gty .btn{width:100%;justify-content:center}#gty .rk{flex-direction:column;text-align:center}}
 #gty .legal{text-align:center;font-size:13px;color:#8a8790;margin-top:14px}
 #gty .legal a{color:#8a8790}
@@ -44,27 +46,17 @@ section:has(#gtty-root),[class*="section-"]:has(#gtty-root),.c-row:has(#gtty-roo
     <p class="sub">Everything is below and in your email. Start with Day 1 today, it takes about 15 minutes.</p>
   </div>
   <div class="wrap">
-    <div class="step"><div class="n">1</div><div>
-      <h2>Watch Day 1.</h2>
-      <div class="btns"><a class="btn" data-link="course" data-missing="This link is coming to your email." href="#">Open my course →</a></div>
-      <div class="note">First time? Tap "Open my course" in the email I just sent you. It signs you in.</div>
+    <div class="step" data-step="1"><div class="n">1</div><div>
+      <h2>Check your email.</h2>
+      <p>I just sent you an email with your access link. Tap "Open my course" in that email. It signs you in and starts Day 1.</p>
+      <div class="help" id="gty-help"><b>Didn't get the email? Having issues?</b><span>Check spam or Promotions first.</span></div>
     </div></div>
-    <div class="step"><div class="n">2</div><div>
-      <h2>Get your guides.</h2>
-      <p>Your 30-Day First Sale Challenge (PDF) is inside your course, in the first lesson, "Start here".</p>
-      <div class="note">Added The Starter Product List or My $4M TikTok Shop System? They're in the same place, next to your course.</div>
-    </div></div>
-    <div class="step"><div class="n">3</div><div>
+    <div class="step" data-step="2"><div class="n">2</div><div>
       <h2>Join the Rickey Army.</h2>
       <div class="wa"><img class="wap" src="https://shuri-lab.github.io/rickey-tiktokshop-project/images/whatsapp-rickey-army-profile.jpg" width="84" height="84" alt="Rickey Army WhatsApp channel"><p>My private WhatsApp channel, where I post what's working on TikTok Shop right now.</p></div>
       <div class="btns"><a class="btn" data-link="whatsapp" data-missing="The channel link is coming to your email." href="#" target=_blank rel=noopener>Join the channel →</a></div>
       <div class="waqr"><img src="https://shuri-lab.github.io/rickey-tiktokshop-project/images/whatsapp-rickey-army-qr.png" width="150" height="150" alt="QR code to join the Rickey Army WhatsApp channel"><span>On a computer? Scan this with your phone's camera to join.</span></div>
     </div></div>
-    <div class="rk">
-      <img src="https://shuri-lab.github.io/rickey-tiktokshop-project/images/rickey-bestbuy.jpg" alt="Rickey" style="object-position:50% 0">
-      <div><q>Most people never make a sale because they wait until they feel ready. You just stopped waiting. See you in Day 1.</q><div class="sig">Rickey</div></div>
-    </div>
-    <p class="small" id="gty-help">Didn't get the email? Check spam or Promotions.</p>
   </div>
 </div>
 <script>
@@ -77,7 +69,7 @@ section:has(#gtty-root),[class*="section-"]:has(#gtty-root),.c-row:has(#gtty-roo
     a.className+=' off'; a.removeAttribute('href');
     if(a.getAttribute('data-missing')){var d=document.createElement('div');d.className='note';d.textContent=a.getAttribute('data-missing');a.parentNode.parentNode.insertBefore(d,a.parentNode.nextSibling);}
   });
-  if(GT_LINKS.support){var h=document.getElementById('gty-help'),s=document.createElement('a');s.href='mailto:'+GT_LINKS.support;s.textContent=GT_LINKS.support;h.appendChild(document.createTextNode(' Or write to '));h.appendChild(s);h.appendChild(document.createTextNode('.'));}
+  if(GT_LINKS.support){var h=document.querySelector('#gty-help span'),s=document.createElement('a');s.href='mailto:'+GT_LINKS.support;s.textContent=GT_LINKS.support;h.appendChild(document.createTextNode(" Still stuck? Write to "));h.appendChild(s);h.appendChild(document.createTextNode(" and we'll help you get in."));}
 })();
 </script>
 </div></div></div></div></div></div></div></body></html>

@@ -68,10 +68,16 @@ P = [
  ('file on a notes site', setp(('links', 'course'), 'https://x.notion.site/pdf')),
  ('missing image', setp(('bump', 'image'), 'nope.webp')),
  ('bump sold elsewhere not asked', lambda j: j['bump'].pop('sold_elsewhere')),
+ ('two help boxes on thank-you', lambda j: [st.update(help=True) for st in j['thankyou']['steps']]),
 ]
 rc, out = run(good); bad = 0
 if rc: print('REFERENCE IS NOT CLEAN\n' + out); sys.exit(1)
 for name, f in P:
     j = copy.deepcopy(good); f(j); rc, out = run(j); ok = rc == 1; bad += not ok; print(('caught  ' if ok else 'MISSED  ') + name)
 rc, _ = run(good, '<p>Also get The Sourdough Fix-It Sheet</p>'); ok = rc == 1; bad += not ok; print(('caught  ' if ok else 'MISSED  ') + 'bump named on the sales page')
-print(f'{len(P) + 1 - bad} of {len(P) + 1} caught'); sys.exit(1 if bad else 0)
+# warnings the person must see (CHECK lines), not errors
+W = [('course button on thank-you', lambda j: j['thankyou']['steps'][0].update(buttons=[{'label': 'Open my course →', 'link': 'course'}]), 'thankyou.course_button'),
+     ('three thank-you steps', lambda j: j['thankyou']['steps'].append({'title': 'Print your Feeding Schedule.', 'text': "It's inside your course."}), 'thankyou.steps')]
+for name, f, wid in W:
+    j = copy.deepcopy(good); f(j); rc, out = run(j); ok = f'[{wid}]' in out; bad += not ok; print(('flagged ' if ok else 'MISSED  ') + name)
+n = len(P) + 1 + len(W); print(f'{n - bad} of {n} caught'); sys.exit(1 if bad else 0)

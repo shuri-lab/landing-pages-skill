@@ -23,8 +23,10 @@ section:has(#%%ROOT%%),[class*="section-"]:has(#%%ROOT%%),.c-row:has(#%%ROOT%%),
 #gty .rk img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 0;border:3px solid %%ACCENT%%}
 #gty .rk q{display:block;font-size:18px;line-height:1.5;quotes:none}
 #gty .rk .sig{font:700 28px/1 %%HAND%%;color:%%ACCENT_ON_DARK%%;margin-top:8px}
-#gty .small{text-align:center;font-size:15px;color:#6b6b75;line-height:1.5}
-#gty .small a{color:%%ACCENT_TEXT%%}
+#gty .help{margin-top:16px;background:%%ACCENT_TINT%%;border:2px solid %%ACCENT%%;border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.5;color:%%INK%%}
+#gty .help b{display:block;font:800 19px/1.3 %%HEAD%%;margin-bottom:4px}
+#gty .help span{display:block}
+#gty .help a{color:%%ACCENT_TEXT%%;font-weight:900;text-decoration:underline;white-space:nowrap}
 @media(max-width:767px){#gty .waqr{display:none}#gty .wap{width:72px;height:72px}#gty .top{padding:30px 16px 50px}#gty h1{font-size:28px}#gty .sub{font-size:17px}#gty .step{flex-direction:column;gap:10px;padding:20px 18px}#gty .step h2{margin-top:0}#gty .btn{width:100%;justify-content:center}#gty .rk{flex-direction:column;text-align:center}}
 #gty .legal{text-align:center;font-size:13px;color:#8a8790;margin-top:14px}
 #gty .legal a{color:#8a8790}

@@ -22,7 +22,7 @@
    - **The bump:** is it sold, or will it be, anywhere else at this price? Is the file finished (not a placeholder)?
    - **Proof for the upsell:** a real quote (about which product? a main-course quote must not be shown as an upsell result), result, screenshot, or two or three sentences in the founder's own words. A founder photo. None of it may be written by you.
    - **Doubts:** what do buyers ask before buying this?
-   - **Thank-you:** the first action and how long it takes; a quote the founder said or approved (no quote → leave it out); community link, picture and QR.
+   - **Thank-you:** what the email's button says and what it opens ("Open my course", Day 1); the support email; community link, picture and QR. Does the course login work without the email's link? (Usually no: then no course button.)
    - **Emails:** who they come from, the support email, what to put in the P.S.
    - **Legal:** privacy, terms and refund pages. A real deadline, if any. Words they never use.
    Never invent a price, value, claim, quote or deadline.
@@ -56,7 +56,8 @@ You never edit the JSON by hand: say what to change in plain words and Claude ed
 | `bump.banner`, `main.pill`, `main.email_help`, `main.order_button` | Replace the standard texts |
 | `labels` `{what_you_get, total, offer_head, save, now, order_subtext, guarantee_scope, see_everything, hide_details, summary_save, one_time}` | Wording of fixed labels |
 | `brand.alert_color` | A stronger color for the alert bar |
-| `thankyou.quote` | Only words the founder said or approved, with `source` |
+| `thankyou.quote` | Only words the founder said or approved, with `source` (optional; the default page has none) |
+| `thankyou.help` `{title, text, support_before, support_after}`, `thankyou.steps[].help` | Wording of the help box and which step it sits under (step 1 if none) |
 | `real_deadline`, `accepted`, `legal` | The client's real deadline; settled CHECKs with a reason; privacy, terms and refund links |
 
 ## Images to plan (add them to the one ChatGPT batch, Stage 4)

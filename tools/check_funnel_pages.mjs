@@ -58,7 +58,7 @@ const probe = (type) => `(async () => {
     const y = $('.gtu-yes'), n = $('.gtu-no'); r.yes = y ? { w: Math.round(y.getBoundingClientRect().width), lines: Math.round(y.getBoundingClientRect().height), bg: getComputedStyle(y).backgroundColor } : null; r.no = n ? { align: getComputedStyle(n).textAlign } : null;
     r.offer_before_yes = !!(y && top($('#gtu .offer')) < top(y));
   }
-  if (${JSON.stringify(type)} === 'thankyou') { r.steps = document.querySelectorAll('#gty .step').length; r.grey = [...document.querySelectorAll('#gty .btn.off')].map(b => b.innerText.trim()); r.first_button_bottom = bot($('#gty .btn')); }
+  if (${JSON.stringify(type)} === 'thankyou') { r.steps = document.querySelectorAll('#gty .step').length; r.numbered = document.querySelectorAll('#gty [data-step]').length; r.help = vis($('#gty-help')); r.course_btn = [...document.querySelectorAll('#gty .btn')].some(b => /open my course|go to (my )?course|start (the )?course/i.test(b.innerText)); r.grey = [...document.querySelectorAll('#gty .btn.off')].map(b => b.innerText.trim()); r.help_bottom = bot($('#gty-help')); }
   return r;
 })()`;
 const judge = (type, view, r) => {
@@ -91,7 +91,7 @@ const judge = (type, view, r) => {
     if (r.yes && phone && r.yes.w < 300) f.push(`YES button only ${r.yes.w}px wide`);
     if (!r.offer_before_yes) f.push('the offer stack must come before the YES button');
   }
-  if (type === 'thankyou') { if (r.steps < 1) f.push('no steps'); if (r.grey.length) w.push(`greyed buttons (links missing): ${r.grey.join(', ')}`); if (phone && r.first_button_bottom > r.H) w.push('the first button is below the first phone screen'); }
+  if (type === 'thankyou') { if (r.steps < 1) f.push('no steps'); if (r.numbered !== r.steps) f.push('a step has no data-step'); if (!r.help) f.push('no help box (#gty-help) on the page'); if (r.course_btn) w.push('a course button on the page: only the email link signs a new buyer in'); if (r.steps > 2) w.push(`${r.steps} steps: keep only what the buyer can do from this page`); if (r.grey.length) w.push(`greyed buttons (links missing): ${r.grey.join(', ')}`); if (phone && r.help && r.help_bottom > r.H) w.push('the help box is below the first phone screen'); }
   return { f, w };
 };
 

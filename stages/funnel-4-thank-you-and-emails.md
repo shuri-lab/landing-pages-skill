@@ -4,12 +4,15 @@
 
 ## The thank-you page
 1. Build and check as in F2. Output: `dist/thank-you.html`.
-2. It has: ✓ and "You're in", two or three numbered steps with one action each, an optional community step, a short quote from the founder (only words they said or approved; otherwise leave it out), a help line. **It never sells.**
+2. It has: ✓ and "You're in", **two numbered steps** (1 "Check your email.", 2 the community, or one step if there's none), and a help box right under step 1. **It never sells.** A founder quote is still supported (`thankyou.quote`, only words they said or approved) but the default leaves it out: fewer things between the buyer and the two actions.
 3. Rules:
-   - **Public page: no paid file links.** Say where the file is ("inside your course, in the first lesson").
+   - **Only what the buyer can do from this page.** No guides or bonus step: those live inside the course, and the emails say so. The build flags a third step.
+   - **No course button.** A new buyer can only sign in from the email's link, so a page button leads to a login they can't pass. Step 1 says: "I just sent you an email with your access link. Tap 'Open my course' in that email. It signs you in and starts Day 1." The build flags a `course` button; keep one only if the client confirms the portal login works without the email.
+   - **Help where people get stuck:** `"help": true` on step 1 (the default) puts a bordered box under it: "Didn't get the email? Having issues?", spam/Promotions first, then `links.support` as one `mailto:` link (one line on phones). Words in `thankyou.help` (`title`, `text`, `support_before`, `support_after`).
+   - Each step carries `data-step="N"`, so tests can count them.
+   - **Public page: no paid file links.**
    - Every link lives in `links` in the JSON. An empty one shows a grey button with a note, so the page can go up before every link exists. Fill them all before real traffic.
-   - The page can't know what was bought, so the bump and the upsell appear only inside a question: "Added [Bump] or [Upsell]? They're in the same place, next to your course."
-   - First-time login: "First time? Tap 'Open my course' in the email I just sent you. It signs you in."
+   - The page can't know what was bought, so never name the bump or the upsell as if everyone had them (if you must, only in a question: "Added [Bump]?").
    - Community: the channel's real picture, one button, and its QR code **on desktop only** (a phone can't scan itself).
    - Face photos in circles: set `photo_position` (e.g. `"50% 0"`) and look at the screenshot so the face isn't cut.
 
