@@ -733,3 +733,9 @@ Each entry: **David's request** → **general rule for any sales page** → **wh
 - **Rule:** a product image is one asset used everywhere. When it changes, find every use (sales hero, offer stack, final close, both checkout cards) and swap them together. Give the new file a new name so no browser or CDN shows the old one from cache. Rewrite the alt text to describe the new picture.
 - **Built:** `optimize_images.py` made `hero-headstart-v4-nobg-720/1280.webp` (50 and 114 KB, alpha kept). Tested inside the real GHL pages before the push (hero button still at 763px of 852 on a phone), then pushed; GHL updated with no builder edit.
 - **Found on the way:** GHL now stores a page's elements as one JSON string, so `check_funnel.mjs` could not read the upsell's YES action. The checker now reads both formats.
+
+### P4.12 Thank-you page change spec (Dec 7): "simplify the post-purchase page to two clear steps"
+- **He asked for:** no on-page "Open my course" button (only the email's link signs a buyer in), no "Get your guides" step (the PDFs are in the course), no closing quote card, two steps badged 1 and 2 (check your email, join the Rickey Army), and the "Didn't get the email? / Having issues?" line with the support email made easy to find.
+- **Rule:** a thank-you page only asks for what the buyer can do from it. If access only works through the email's link, say "check your email" and don't show a button that leads to a login they can't pass. Put help right under the step people get stuck on, as a standout box with one `mailto:` link.
+- **Built (Rickey's live page only):** `ghl-thank-you.html`, `data-step` on each card, the spec's 7 Playwright tests in the Rickey repo (`tests/headstart-thank-you.spec.ts`): they failed before the push and pass live.
+- **Not yet in the generator:** `build_funnel_pages.py` and `knowledge/templates/funnel-pages.json` still make the three-step page with a course button.
