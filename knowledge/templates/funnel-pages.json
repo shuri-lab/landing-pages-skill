@@ -139,8 +139,7 @@
     "steps": [
       {
         "title": "Check your email.",
-        "text": "I just sent you an email with your access link. Tap \"REPLACE-ME (the email's button)\" in that email. It signs you in and starts REPLACE-ME.",
-        "help": true
+        "text": "I just sent you your access link. Tap \"REPLACE-ME (the email's button)\" in that email to sign in. It can take a few minutes to arrive, so check spam or Promotions too."
       },
       {
         "title": "REPLACE-ME (join the community, or delete this step)",
@@ -157,8 +156,8 @@
     ],
     "help": {
       "title": "Didn't get the email? Having issues?",
-      "text": "Check spam or Promotions first.",
-      "support_before": "Still stuck? Write to",
+      "text": "Check spam or Promotions, then give it a few more minutes.",
+      "support_before": "Write to",
       "support_after": "and we'll help you get in."
     }
   },

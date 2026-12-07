@@ -69,6 +69,6 @@ Used in Stage 6 (Claude reviews its own page before anyone sees it) and by the t
 40. The bump is not on the sales page, not in the main email, and its file is not in the main course.
 41. Upsell: alert bar at the very top (order confirmed + access time + stay on this page), progress bar, headline on the first phone screen, stack with crossed total and savings, price the biggest thing, guarantee the client agreed covers it, YES with product and price, honest NO.
 42. Squint test on the phone screenshot: alert bar, price and YES stand out.
-43. Thank-you: two steps (check your email, community), the help box with a `mailto:` under step 1, no course button unless the login works without the email, no paid file links, no selling, every link filled before real traffic.
+43. Thank-you: two steps (check your email, community), the help card with a `mailto:` at the bottom, no course button unless the login works without the email, no paid file links, no selling, every link filled before real traffic.
 44. Every email: one product, the founder's voice, one action, a real help line.
 45. Every number, value and claim has a source or the client's yes.

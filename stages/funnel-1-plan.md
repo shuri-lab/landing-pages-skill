@@ -57,7 +57,7 @@ You never edit the JSON by hand: say what to change in plain words and Claude ed
 | `labels` `{what_you_get, total, offer_head, save, now, order_subtext, guarantee_scope, see_everything, hide_details, summary_save, one_time}` | Wording of fixed labels |
 | `brand.alert_color` | A stronger color for the alert bar |
 | `thankyou.quote` | Only words the founder said or approved, with `source` (optional; the default page has none) |
-| `thankyou.help` `{title, text, support_before, support_after}`, `thankyou.steps[].help` | Wording of the help box and which step it sits under (step 1 if none) |
+| `thankyou.help` `{title, text, support_before, support_after}`, `thankyou.steps[].help` | Wording of the help card; `help: true` on a step puts it under that step (default: after the last step) |
 | `real_deadline`, `accepted`, `legal` | The client's real deadline; settled CHECKs with a reason; privacy, terms and refund links |
 
 ## Images to plan (add them to the one ChatGPT batch, Stage 4)

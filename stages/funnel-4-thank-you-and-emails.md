@@ -4,11 +4,11 @@
 
 ## The thank-you page
 1. Build and check as in F2. Output: `dist/thank-you.html`.
-2. It has: ✓ and "You're in", **two numbered steps** (1 "Check your email.", 2 the community, or one step if there's none), and a help box right under step 1. **It never sells.** A founder quote is still supported (`thankyou.quote`, only words they said or approved) but the default leaves it out: fewer things between the buyer and the two actions.
+2. It has: ✓ and "You're in", **two numbered steps** (1 "Check your email.", 2 the community, or one step if there's none), then a help card after the last step. **It never sells.** A founder quote is still supported (`thankyou.quote`, only words they said or approved) but the default leaves it out: fewer things between the buyer and the two actions.
 3. Rules:
    - **Only what the buyer can do from this page.** No guides or bonus step: those live inside the course, and the emails say so. The build flags a third step.
-   - **No course button.** A new buyer can only sign in from the email's link, so a page button leads to a login they can't pass. Step 1 says: "I just sent you an email with your access link. Tap 'Open my course' in that email. It signs you in and starts Day 1." The build flags a `course` button; keep one only if the client confirms the portal login works without the email.
-   - **Help where people get stuck:** `"help": true` on step 1 (the default) puts a bordered box under it: "Didn't get the email? Having issues?", spam/Promotions first, then `links.support` as one `mailto:` link (one line on phones). Words in `thankyou.help` (`title`, `text`, `support_before`, `support_after`).
+   - **No course button.** A new buyer can only sign in from the email's link, so a page button leads to a login they can't pass. Step 1 says: "I just sent you your access link. Tap 'Open my course' in that email to sign in. It can take a few minutes to arrive, so check spam or Promotions too." Don't repeat "start Day 1" there: the subheadline already says it. The build flags a `course` button; keep one only if the client confirms the portal login works without the email.
+   - **Help card at the bottom**, after the community step (David, Dec 7: under step 1 it pushed the community step below the phone fold): "Didn't get the email? Having issues?" then "Write to [`links.support` as one `mailto:` link] and we'll help you get in." (one line on phones). Words in `thankyou.help` (`title`, `text` = shown when there's no support email, `support_before`, `support_after`). `"help": true` on a step puts it under that step instead.
    - Each step carries `data-step="N"`, so tests can count them.
    - **Public page: no paid file links.**
    - Every link lives in `links` in the JSON. An empty one shows a grey button with a note, so the page can go up before every link exists. Fill them all before real traffic.

@@ -91,7 +91,7 @@ const judge = (type, view, r) => {
     if (r.yes && phone && r.yes.w < 300) f.push(`YES button only ${r.yes.w}px wide`);
     if (!r.offer_before_yes) f.push('the offer stack must come before the YES button');
   }
-  if (type === 'thankyou') { if (r.steps < 1) f.push('no steps'); if (r.numbered !== r.steps) f.push('a step has no data-step'); if (!r.help) f.push('no help box (#gty-help) on the page'); if (r.course_btn) w.push('a course button on the page: only the email link signs a new buyer in'); if (r.steps > 2) w.push(`${r.steps} steps: keep only what the buyer can do from this page`); if (r.grey.length) w.push(`greyed buttons (links missing): ${r.grey.join(', ')}`); if (phone && r.help && r.help_bottom > r.H) w.push('the help box is below the first phone screen'); }
+  if (type === 'thankyou') { if (r.steps < 1) f.push('no steps'); if (r.numbered !== r.steps) f.push('a step has no data-step'); if (!r.help) f.push('no help box (#gty-help) on the page'); if (r.course_btn) w.push('a course button on the page: only the email link signs a new buyer in'); if (r.steps > 2) w.push(`${r.steps} steps: keep only what the buyer can do from this page`); if (r.grey.length) w.push(`greyed buttons (links missing): ${r.grey.join(', ')}`); }
   return { f, w };
 };
 

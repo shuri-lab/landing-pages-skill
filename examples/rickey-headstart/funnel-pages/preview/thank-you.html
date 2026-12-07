@@ -28,9 +28,10 @@ section:has(#gtty-root),[class*="section-"]:has(#gtty-root),.c-row:has(#gtty-roo
 #gty .rk img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 0;border:3px solid #D30805}
 #gty .rk q{display:block;font-size:18px;line-height:1.5;quotes:none}
 #gty .rk .sig{font:700 28px/1 Caveat,cursive;color:#D30805;margin-top:8px}
-#gty .help{margin-top:16px;background:#fbebeb;border:2px solid #D30805;border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.5;color:#101017}
+#gty .help{margin-top:8px;background:#fbebeb;border:2px solid #D30805;border-radius:14px;padding:16px 18px;font-size:18px;line-height:1.5;color:#101017}
 #gty .help b{display:block;font:800 19px/1.3 Poppins,sans-serif;margin-bottom:4px}
 #gty .help span{display:block}
+#gty .step p:last-child{margin-bottom:0}
 #gty .help a{color:#D30805;font-weight:900;text-decoration:underline;white-space:nowrap}
 @media(max-width:767px){#gty .waqr{display:none}#gty .wap{width:72px;height:72px}#gty .top{padding:30px 16px 50px}#gty h1{font-size:28px}#gty .sub{font-size:17px}#gty .step{flex-direction:column;gap:10px;padding:20px 18px}#gty .step h2{margin-top:0}#gty .btn{width:100%;justify-content:center}#gty .rk{flex-direction:column;text-align:center}}
 #gty .legal{text-align:center;font-size:13px;color:#8a8790;margin-top:14px}
@@ -48,8 +49,8 @@ section:has(#gtty-root),[class*="section-"]:has(#gtty-root),.c-row:has(#gtty-roo
   <div class="wrap">
     <div class="step" data-step="1"><div class="n">1</div><div>
       <h2>Check your email.</h2>
-      <p>I just sent you an email with your access link. Tap "Open my course" in that email. It signs you in and starts Day 1.</p>
-      <div class="help" id="gty-help"><b>Didn't get the email? Having issues?</b><span>Check spam or Promotions first.</span></div>
+      <p>I just sent you your access link. Tap "Open my course" in that email to sign in. It can take a few minutes to arrive, so check spam or Promotions too.</p>
+      
     </div></div>
     <div class="step" data-step="2"><div class="n">2</div><div>
       <h2>Join the Rickey Army.</h2>
@@ -57,6 +58,7 @@ section:has(#gtty-root),[class*="section-"]:has(#gtty-root),.c-row:has(#gtty-roo
       <div class="btns"><a class="btn" data-link="whatsapp" data-missing="The channel link is coming to your email." href="#" target=_blank rel=noopener>Join the channel →</a></div>
       <div class="waqr"><img src="https://shuri-lab.github.io/rickey-tiktokshop-project/images/whatsapp-rickey-army-qr.png" width="150" height="150" alt="QR code to join the Rickey Army WhatsApp channel"><span>On a computer? Scan this with your phone's camera to join.</span></div>
     </div></div>
+    <div class="help" id="gty-help"><b>Didn't get the email? Having issues?</b><span>Check spam or Promotions, then give it a few more minutes.</span></div>
   </div>
 </div>
 <script>
@@ -69,7 +71,7 @@ section:has(#gtty-root),[class*="section-"]:has(#gtty-root),.c-row:has(#gtty-roo
     a.className+=' off'; a.removeAttribute('href');
     if(a.getAttribute('data-missing')){var d=document.createElement('div');d.className='note';d.textContent=a.getAttribute('data-missing');a.parentNode.parentNode.insertBefore(d,a.parentNode.nextSibling);}
   });
-  if(GT_LINKS.support){var h=document.querySelector('#gty-help span'),s=document.createElement('a');s.href='mailto:'+GT_LINKS.support;s.textContent=GT_LINKS.support;h.appendChild(document.createTextNode(" Still stuck? Write to "));h.appendChild(s);h.appendChild(document.createTextNode(" and we'll help you get in."));}
+  if(GT_LINKS.support){var h=document.querySelector('#gty-help span'),s=document.createElement('a');s.href='mailto:'+GT_LINKS.support;s.textContent=GT_LINKS.support;h.textContent='';h.appendChild(document.createTextNode("Write to "));h.appendChild(s);h.appendChild(document.createTextNode(" and we'll help you get in."));}
 })();
 </script>
 </div></div></div></div></div></div></div></body></html>

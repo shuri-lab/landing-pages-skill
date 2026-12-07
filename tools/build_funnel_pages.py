@@ -499,8 +499,8 @@ document.title={js(u.get("title") or "One-time offer | " + plain(u["name"]))};
 def thankyou(c):
     ty, b = c['thankyou'], c['brand']; root = rootid(c, 'ty'); t = tokens(c, root); steps = ''
     hp = ty.get('help') if isinstance(ty.get('help'), dict) else {'text': ty.get('help')}
-    help_at = next((k for k, s in enumerate(ty['steps']) if s.get('help')), 0)
-    htitle = rich(hp.get('title') or "Didn't get the email? Having issues?"); htext = rich(hp.get('text') or 'Check spam or Promotions first.')
+    help_at = next((k for k, s in enumerate(ty['steps']) if s.get('help')), None)  # default: its own card after the last step
+    htitle = rich(hp.get('title') or "Didn't get the email? Having issues?"); htext = rich(hp.get('text') or 'Check spam or Promotions, then give it a few more minutes.')
     helpbox = f'<div class="help" id="gty-help"><b>{htitle}</b><span>{htext}</span></div>'
     for k, s in enumerate(ty['steps']):
         btns = ''.join(f'<a class="btn{" dark" if x.get("dark") else ""}" data-link="{attr(x["link"])}" data-missing="{attr(x.get("missing") or "This link is coming to your email.")}" href="#"{" target=_blank rel=noopener" if x.get("new_tab") else ""}>{rich(x["label"])}</a>' for x in s.get('buttons') or [])
@@ -537,7 +537,7 @@ def thankyou(c):
     <p class="sub">{rich(ty["sub"])}</p>
   </div>
   <div class="wrap">
-{steps}{quote}    {legal(c)}
+{steps}{'    ' + helpbox + chr(10) if help_at is None else ''}{quote}    {legal(c)}
   </div>
 </div>
 <script>
@@ -550,7 +550,7 @@ def thankyou(c):
     a.className+=' off'; a.removeAttribute('href');
     if(a.getAttribute('data-missing')){{var d=document.createElement('div');d.className='note';d.textContent=a.getAttribute('data-missing');a.parentNode.parentNode.insertBefore(d,a.parentNode.nextSibling);}}
   }});
-  if(GT_LINKS.support){{var h=document.querySelector('#gty-help span'),s=document.createElement('a');s.href='mailto:'+GT_LINKS.support;s.textContent=GT_LINKS.support;h.appendChild(document.createTextNode({js(" " + (hp.get("support_before") or "Still stuck? Write to") + " ")}));h.appendChild(s);h.appendChild(document.createTextNode({js(" " + (hp.get("support_after") or "and we'll help you get in."))}));}}
+  if(GT_LINKS.support){{var h=document.querySelector('#gty-help span'),s=document.createElement('a');s.href='mailto:'+GT_LINKS.support;s.textContent=GT_LINKS.support;h.textContent='';h.appendChild(document.createTextNode({js((hp.get("support_before") or "Write to") + " ")}));h.appendChild(s);h.appendChild(document.createTextNode({js(" " + (hp.get("support_after") or "and we'll help you get in."))}));}}
 }})();
 </script>
 '''
