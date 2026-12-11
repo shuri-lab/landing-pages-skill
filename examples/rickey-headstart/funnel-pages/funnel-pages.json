@@ -2,7 +2,7 @@
   "_about": "Rickey's checkout, order bump, upsell, thank-you page and emails as data. Build: python3 tools/build_funnel_pages.py examples/rickey-headstart/funnel-pages/funnel-pages.json. Links are left empty here on purpose (they are account-specific).",
   "client": "Rickey",
   "slug": "headstart",
-  "domain": "davidhsai.com",
+  "domain": "gametapehq.com",
   "root_prefix": "gt",
   "assets_base": "https://shuri-lab.github.io/rickey-tiktokshop-project/images",
   "sales_page": "../body-src.html",

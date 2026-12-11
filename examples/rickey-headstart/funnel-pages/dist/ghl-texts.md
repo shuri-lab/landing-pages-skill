@@ -8,10 +8,10 @@ Type these exactly. Written by `tools/build_funnel_pages.py`. The steps to place
 - `Rickey · My $4M TikTok Shop System` → $97 (on the upsell step `upsell`)
 
 ## Steps and paths
-1. https://davidhsai.com/headstart-page
-2. https://davidhsai.com/headstart-checkout
-3. https://davidhsai.com/headstart-upsell
-4. https://davidhsai.com/headstart-thank-you
+1. https://gametapehq.com/headstart-page
+2. https://gametapehq.com/headstart-checkout
+3. https://gametapehq.com/headstart-upsell
+4. https://gametapehq.com/headstart-thank-you
 
 ## Order form (checkout)
 - Headline: Contact information
@@ -32,7 +32,7 @@ Type these exactly. Written by `tools/build_funnel_pages.py`. The steps to place
 - Fragment: `dist/upsell.html`, root id `gtu-root`
 - YES button text: YES! Add My $4M TikTok Shop System to My Order For Only $97
 - YES button action: link to = One click up/down sell product; Products = this step's product
-- NO link (Custom Code element under YES): `<a class="gtu-no" href="https://davidhsai.com/headstart-thank-you">No thanks, I'll keep guessing which products and hooks work, and take 10x longer to get my sales.</a>`
+- NO link (Custom Code element under YES): `<a class="gtu-no" href="https://gametapehq.com/headstart-thank-you">No thanks, I'll keep guessing which products and hooks work, and take 10x longer to get my sales.</a>`
 - Delivers: Its own course (lessons + 3 PDFs), granted only by the upsell workflow
 
 ## Thank-you step

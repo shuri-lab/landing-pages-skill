@@ -24,7 +24,7 @@ Everything the playbook uses: what each tool is for, where it lives, and who has
 
 ## Out of scope here (separate skill later)
 
-- **GoHighLevel**: checkout, order bump, one-click upsell, thank-you page, course hosting (Memberships), delivery workflows. The Rickey funnel lives on davidhsai.com (`/headstart-page`, `/headstart-checkout`, `/headstart-upsell`, `/headstart-thank-you`). The way we load our HTML into GHL (a "loader" custom-code block that fetches the page from GitHub Pages) is documented in `stages/9-share.md` because it works with any builder.
+- **GoHighLevel**: checkout, order bump, one-click upsell, thank-you page, course hosting (Memberships), delivery workflows. The Rickey funnel lives on gametapehq.com (`/headstart-page`, `/headstart-checkout`, `/headstart-upsell`, `/headstart-thank-you`). The way we load our HTML into GHL (a "loader" custom-code block that fetches the page from GitHub Pages) is documented in `stages/9-share.md` because it works with any builder.
 
 ## Project links for the worked example (Rickey · Game Tape)
 
